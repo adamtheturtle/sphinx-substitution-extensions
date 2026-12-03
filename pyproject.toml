@@ -61,7 +61,7 @@ dev = [
     "no-defaults==2026.9.1",
     "prek==0.5.12",
     "pydocstringformatter==1.0.0",
-    "pylint[spelling]==4.1.4",
+    "pylint[spelling]==4.1.5",
     "pyproject-fmt==2.31.3",
     "pyrefly==1.5.0",
     "pyright==1.1.414",
