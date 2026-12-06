@@ -88,7 +88,7 @@ def _is_list_or_tuple(
 
 
 @beartype
-def _delimiter_pair(*, value: object) -> tuple[str, str]:
+def _delimiter_pair(*, value: object) -> tuple[str, str]:  # noqa: NTR001
     """Return a validated pair of string delimiters."""
     assert _is_list_or_tuple(value)
     delimiters = value
@@ -101,7 +101,7 @@ def _delimiter_pair(*, value: object) -> tuple[str, str]:
 
 
 @beartype
-def _get_myst_config(
+def _get_myst_config(  # noqa: NTR001
     *, context: Inliner | MockInliner | MockState | RSTState
 ) -> MdParserConfig | None:
     """Get the effective MyST configuration from a parsing context."""
@@ -220,7 +220,7 @@ def _is_substitution_mapping(
 
 
 @beartype
-def _get_delimiter_pairs(
+def _get_delimiter_pairs(  # noqa: NTR001
     *,
     env: BuildEnvironment,
     config: Config,
@@ -468,7 +468,7 @@ class SubstitutionCodeRole:
         "language": directives.unchanged,
     }
 
-    def __call__(
+    def __call__(  # noqa: NTR001
         self,
         typ: str,
         rawtext: str,
@@ -849,7 +849,7 @@ class SubstitutionXRefRole(XRefRole):
     """Custom role for XRefs."""
 
     @override
-    def create_xref_node(self) -> tuple[list[Node], list[system_message]]:
+    def create_xref_node(self) -> tuple[list[Node], list[system_message]]:  # noqa: NTR001
         """Override parent method to set classes.
 
         This is a bit of a hack because it assumes that the role name
@@ -862,7 +862,7 @@ class SubstitutionXRefRole(XRefRole):
         return super().create_xref_node()
 
     @override
-    def process_link(
+    def process_link(  # noqa: NTR001
         self,
         env: BuildEnvironment,
         refnode: Element,
