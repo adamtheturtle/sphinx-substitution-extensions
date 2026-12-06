@@ -27,7 +27,7 @@ jobs:
         with:
           prek-version: 0.4.11
           extra-args: >-
-            --all-files --hook-stage pre-commit --no-fail-fast --verbose
+            --all-files --group lint-pre-commit --no-fail-fast --verbose
         env:
           UV_NO_CACHE: '1'
           UV_PYTHON: 3.13
