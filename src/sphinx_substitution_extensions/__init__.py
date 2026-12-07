@@ -469,7 +469,7 @@ class SubstitutionCodeRole:
         "language": directives.unchanged,
     }
 
-    def __call__(
+    def __call__(  # noqa: V103
         self,
         typ: str,
         rawtext: str,
