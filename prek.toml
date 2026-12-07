@@ -631,7 +631,7 @@ hooks = [
   {
     id = "sphinx-coverage",
     name = "Report Sphinx Python API coverage",
-    entry = "uv run --group=dev sphinx-build -M coverage sample/source sample/build -D coverage_modules=sphinx_substitution_extensions -d sample/build/.doctrees-coverage",
+    entry = "uv run --group=dev sphinx-build -M coverage sample/source sample/build -d sample/build/.doctrees-coverage",
     language = "python",
     pass_filenames = false,
     additional_dependencies = ["uv==0.13.10"],
