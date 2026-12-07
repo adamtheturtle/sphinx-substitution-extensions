@@ -81,7 +81,7 @@ dev = [
     "sphinx>=9,<10",
     "sphinx-lint==1.0.2",
     "sphinx-toolbox==4.4.0",
-    "strict-kwargs==2026.12.7.post2",
+    "strict-kwargs==2026.12.7.post4",
     "towncrier==26.9.0",
     "ty==1.1.0",
     "types-docutils==0.23.0.20261122",
@@ -417,8 +417,7 @@ type = [ { directory = "change", name = "Changes", showcontent = true } ]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
 [tool.strict_kwargs]
-require_keyword_only_dataclasses = true
-require_explicit_parameter_kinds = true
+select = [ "ALL" ]
 definition_paths = [ "src" ]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
