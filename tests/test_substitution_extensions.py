@@ -26,7 +26,7 @@ def test_setup(
     app = make_app(
         srcdir=source_directory,
     )
-    setup_result = sphinx_substitution_extensions.setup(app=app)
+    setup_result = sphinx_substitution_extensions.setup(app)
     pkg_version = version(distribution_name="sphinx-substitution-extensions")
     assert setup_result == {
         "parallel_read_safe": True,

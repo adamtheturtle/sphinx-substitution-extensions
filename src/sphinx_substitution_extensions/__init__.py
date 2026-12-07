@@ -374,6 +374,7 @@ def _process_node(
 def _substitute_hyperlink_targets(
     app: Sphinx,
     doctree: document,
+    /,
 ) -> None:
     """Replace placeholders in hyperlink targets."""
     enabled: object = app.config["substitutions_hyperlink_targets_enabled"]
@@ -475,6 +476,7 @@ class SubstitutionCodeRole:
         text: str,
         lineno: int,
         inliner: Inliner | MockInliner,
+        /,
         *,
         options: dict[str, object] | None = None,
         content: list[str] | None = None,
@@ -653,6 +655,7 @@ class SubstitutionInclude(Include):
             relative_path: Path,
             _parent_docname: str,
             content: list[str],
+            /,
         ) -> None:
             """Substitute content changed by earlier listeners."""
             included_path = (env.srcdir / relative_path).resolve()
@@ -755,6 +758,7 @@ class SubstitutionInclude(Include):
         def insert_substituted_input(
             input_lines: list[str],
             source: str,
+            /,
         ) -> None:
             """Insert included lines after applying substitutions."""
             substituted_lines = [
@@ -942,7 +946,7 @@ def _register_config(*, app: _ConfigRegistrar) -> None:
 
 
 @beartype
-def setup(app: Sphinx) -> ExtensionMetadata:
+def setup(app: Sphinx, /) -> ExtensionMetadata:
     """Add the custom directives to Sphinx."""
     _register_config(app=app)
     directives.register_directive(
