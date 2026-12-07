@@ -870,18 +870,6 @@ class SubstitutionImage(Image):
         return list(super().run())
 
 
-class _DownloadRole(XRefRole):
-    """Apply substitution role CSS classes before Sphinx creates the label."""
-
-    @override
-    def set_source_info(self, node: Node, lineno: int | None = None) -> None:
-        self.classes = [
-            class_name.removeprefix("substitution-")
-            for class_name in self.classes
-        ]
-        super().set_source_info(node=node, lineno=lineno)
-
-
 @beartype
 @dataclass(eq=False, repr=False)
 class SubstitutionXRefRole:
@@ -892,7 +880,7 @@ class SubstitutionXRefRole:
     nodeclass: InitVar[type[Element] | None] = None
     innernodeclass: InitVar[type[TextElement] | None] = None
     warn_dangling: InitVar[bool] = False
-    _role: _DownloadRole = field(init=False)
+    _role: XRefRole = field(init=False)
 
     def __post_init__(
         self,
@@ -903,7 +891,7 @@ class SubstitutionXRefRole:
         warn_dangling: bool,
     ) -> None:
         """Configure the underlying Sphinx reference role."""
-        self._role = _DownloadRole(
+        self._role = XRefRole(
             fix_parens=fix_parens,
             lowercase=lowercase,
             nodeclass=nodeclass,
@@ -991,6 +979,10 @@ class SubstitutionXRefRole:
         node["reftarget"] = target
         label = node[0]
         assert isinstance(label, Element)
+        label["classes"] = [
+            class_name.removeprefix("substitution-")
+            for class_name in self._role.classes
+        ]
         label.children = []
         label += Text(data=title)
 
