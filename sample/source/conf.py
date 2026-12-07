@@ -4,6 +4,7 @@
 # pylint: disable=invalid-name
 
 extensions = [
+    "sphinx.ext.coverage",
     "myst_parser",
     "sphinx_substitution_extensions",
     "sphinx_toolbox.rest_example",
@@ -18,3 +19,5 @@ myst_enable_extensions = ["substitution"]
 myst_substitutions = {
     "author": "Talya",
 }
+
+coverage_modules = ["sphinx_substitution_extensions"]

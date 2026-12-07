@@ -613,3 +613,29 @@ hooks = [
     groups = ["lint-pre-push"]
   }
 ]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "pydoclint",
+    name = "Check Python docstrings",
+    entry = "uvx --no-config --python 3.14 pydoclint==0.12.0 --style=google --arg-type-hints-in-docstring=False --check-return-types=False --check-yield-types=False --skip-checking-private-functions=True --allow-init-docstring=True --check-class-attributes=False src",
+    language = "python",
+    pass_filenames = false,
+    additional_dependencies = ["uv==0.13.10"],
+    stages = ["pre-commit"],
+    files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml"] },
+    groups = ["lint-pre-commit"],
+  },
+  {
+    id = "sphinx-coverage",
+    name = "Report Sphinx Python API coverage",
+    entry = "uv run --group=dev sphinx-build -M coverage sample/source sample/build -d sample/build/.doctrees-coverage",
+    language = "python",
+    pass_filenames = false,
+    additional_dependencies = ["uv==0.13.10"],
+    stages = ["manual"],
+    groups = ["lint-manual"],
+  },
+]
