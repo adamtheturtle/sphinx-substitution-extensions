@@ -88,7 +88,7 @@ def _is_list_or_tuple(
     return isinstance(value, (list, tuple))
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class _Delimiters:
     """Opening and closing markers for a substitution."""
 
@@ -96,7 +96,7 @@ class _Delimiters:
     closing: str
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class _MystSubstitutions:
     """Document-local settings for MyST substitutions."""
 
@@ -480,7 +480,7 @@ SubstitutionCodeBlock.option_spec = {
 }
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class _RoleResult:
     """Nodes and messages produced by a markup role."""
 

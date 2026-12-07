@@ -417,7 +417,7 @@ type = [ { directory = "change", name = "Changes", showcontent = true } ]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
 [tool.strict_kwargs]
-select = [ "KW001", "KW003" ]
+select = [ "ALL" ]
 definition_paths = [ "src" ]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
