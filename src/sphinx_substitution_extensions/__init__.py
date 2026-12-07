@@ -1,7 +1,7 @@
 """Custom Sphinx extensions."""
 
 from collections.abc import Callable, Collection, Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import InitVar, dataclass, field
 from importlib.metadata import version
 from pathlib import Path
 from typing import (
@@ -883,17 +883,26 @@ class _DownloadRole(XRefRole):
 
 
 @beartype
+@dataclass(eq=False, repr=False)
 class SubstitutionXRefRole:
     """Apply substitutions to the title and target of a download role."""
 
-    def __init__(
+    fix_parens: InitVar[bool] = False
+    lowercase: InitVar[bool] = False
+    nodeclass: InitVar[type[Element] | None] = None
+    innernodeclass: InitVar[type[TextElement] | None] = None
+    warn_dangling: InitVar[bool] = False
+    _role: _DownloadRole = field(init=False)
+
+    def __post_init__(
         self,
-        fix_parens: bool = False,
-        lowercase: bool = False,
-        nodeclass: type[Element] | None = None,
-        innernodeclass: type[TextElement] | None = None,
-        warn_dangling: bool = False,
+        fix_parens: bool,
+        lowercase: bool,
+        nodeclass: type[Element] | None,
+        innernodeclass: type[TextElement] | None,
+        warn_dangling: bool,
     ) -> None:
+        """Configure the underlying Sphinx reference role."""
         self._role = _DownloadRole(
             fix_parens=fix_parens,
             lowercase=lowercase,
@@ -913,6 +922,7 @@ class SubstitutionXRefRole:
         options: dict[str, object] | None = None,
         content: list[str] | None = None,
     ) -> _RoleResult:
+        """Build a reference and substitute its title and target."""
         if isinstance(inliner, Inliner):
             sphinx_inliner = inliner
         else:
