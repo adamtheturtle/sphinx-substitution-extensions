@@ -79,7 +79,7 @@ dev = [
     "sphinx>=9,<10",
     "sphinx-lint==1.0.2",
     "sphinx-toolbox==4.4.0",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.6",
     "towncrier==26.9.0",
     "ty==0.0.115",
     "types-docutils==0.23.0.20261122",
@@ -409,6 +409,14 @@ type = [ { directory = "change", name = "Changes", showcontent = true } ]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
 [tool.strict_kwargs]
+# Existing callable contracts retained during the KW003 rollout.
+ignore_definitions = [
+    "src.sphinx_substitution_extensions.SubstitutionCodeRole.__call__",
+    "src.sphinx_substitution_extensions.SubstitutionInclude._run_with_include_read.substitute_include_content",
+    "src.sphinx_substitution_extensions.SubstitutionInclude.run.insert_substituted_input",
+    "src.sphinx_substitution_extensions._substitute_hyperlink_targets",
+    "src.sphinx_substitution_extensions.setup",
+]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
 [tool.pydocstringformatter]
