@@ -469,6 +469,8 @@ class SubstitutionCodeRole:
         "language": directives.unchanged,
     }
 
+    # Vulture misclassifies methods with positional-only self.
+    # https://github.com/jendrikseipp/vulture/pull/444
     def __call__(  # noqa: V103
         self,
         typ: str,
