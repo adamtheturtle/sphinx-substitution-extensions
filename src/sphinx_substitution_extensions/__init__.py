@@ -259,7 +259,8 @@ def _get_delimiter_pairs(
     parser_supported_formats = set(env.parser.supported)
     if len(parser_supported_formats.intersection(markdown_suffixes)) > 0:
         if myst_config is None:
-            delimiters = _delimiter_pair(value=config["myst_sub_delimiters"])
+            configured_delimiters: object = config["myst_sub_delimiters"]
+            delimiters = _delimiter_pair(value=configured_delimiters)
         else:
             delimiters = myst_config.delimiters
         delimiter_pairs.add(
