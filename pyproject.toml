@@ -90,6 +90,7 @@ dev = [
     "yamlfix==1.19.1",
     "zizmor==1.33.1",
 ]
+format-dedent = [ "format-dedent==0.2.0" ]
 release = [ "check-wheel-contents==0.6.3", "towncrier==26.9.0" ]
 
 [tool.setuptools]
@@ -108,6 +109,11 @@ zip-safe = false
 #
 # Code to match this is in ``conf.py``.
 version_scheme = "post-release"
+
+[tool.uv]
+# Remove this source override when the fix ships on PyPI.
+# https://github.com/15r10nk/format-dedent/issues/6
+sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
 
 [tool.ruff]
 line-length = 79
