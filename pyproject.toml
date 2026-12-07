@@ -316,7 +316,6 @@ ignore_names = [
     "autoclass_content",
     "autodoc_member_order",
     "copybutton_exclude",
-    "coverage_modules",
     "extensions",
     # pytest fixtures - we name fixtures like this for this purpose
     "fixture_*",
