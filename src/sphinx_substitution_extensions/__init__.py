@@ -90,12 +90,16 @@ def _is_list_or_tuple(
 
 @dataclass(frozen=True)
 class _Delimiters:
+    """Opening and closing markers for a substitution."""
+
     opening: str
     closing: str
 
 
 @dataclass(frozen=True)
 class _MystSubstitutions:
+    """Document-local settings for MyST substitutions."""
+
     delimiters: _Delimiters
     enable_extensions: Collection[str]
     substitutions: Mapping[str, SubstitutionValue]
@@ -476,10 +480,13 @@ SubstitutionCodeBlock.option_spec = {
 
 @dataclass(frozen=True)
 class _RoleResult:
+    """Nodes and messages produced by a Docutils role."""
+
     nodes: list[Node]
     messages: list[system_message]
 
     def __iter__(self) -> Iterator[list[Node] | list[system_message]]:
+        """Provide nodes and messages in Docutils unpacking order."""
         yield self.nodes
         yield self.messages
 
@@ -938,6 +945,7 @@ class SubstitutionXRefRole:
         node: Element,
         inliner: Inliner | MockInliner,
     ) -> None:
+        """Replace the label and target using document substitutions."""
         env = self._role.env
         myst_config = _get_myst_config(context=inliner)
         substitution_defs = _get_substitution_defs(
