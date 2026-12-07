@@ -81,7 +81,7 @@ dev = [
     "sphinx>=9,<10",
     "sphinx-lint==1.0.2",
     "sphinx-toolbox==4.4.0",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.7.post1",
     "towncrier==26.9.0",
     "ty==1.1.0",
     "types-docutils==0.23.0.20261122",
@@ -151,7 +151,7 @@ lint.per-file-ignores."doccmd_*.py" = [
 lint.unfixable = [
     "ERA001",
 ]
-lint.external = [ "NOD" ]
+lint.external = [ "NOD", "V103" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "operator.attrgetter is banned: use a lambda instead."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = """\
     typing.cast is banned: use explicit type narrowing or a typed variable instead.\
@@ -417,6 +417,8 @@ type = [ { directory = "change", name = "Changes", showcontent = true } ]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
 [tool.strict_kwargs]
+require_explicit_parameter_kinds = true
+definition_paths = [ "src" ]
 ignore_names = [ "docutils.parsers.rst.roles.code_role" ]
 
 [tool.pydocstringformatter]
