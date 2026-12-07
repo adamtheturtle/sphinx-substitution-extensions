@@ -349,6 +349,17 @@ hooks = [
     groups = ["lint-manual"]
   },
   {
+    id = "format-dedent",
+    name = "Format multiline strings with dedent",
+    entry = "uv run --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write --keyword-argument --line-length 79",
+    language = "python",
+    additional_dependencies = ["uv==0.13.10"],
+    types = ["python"],
+    files = { glob = "**/*.py" },
+    stages = ["pre-commit"],
+    groups = ["lint-pre-commit"],
+  },
+  {
     id = "ruff-check-fix",
     name = "Ruff check fix",
     entry = "uv run --group=dev -m ruff check --fix",
