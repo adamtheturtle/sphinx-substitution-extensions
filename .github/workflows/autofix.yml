@@ -20,14 +20,14 @@ jobs:
           persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Run fixers
         uses: j178/prek-action@v3.1.2
         with:
           prek-version: 0.4.11
           extra-args: >-
-            --all-files --hook-stage pre-commit --no-fail-fast --verbose
+            --all-files --group lint-pre-commit --no-fail-fast --verbose
         env:
           UV_NO_CACHE: '1'
           UV_PYTHON: 3.13
