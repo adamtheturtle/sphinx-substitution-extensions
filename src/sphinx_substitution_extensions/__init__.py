@@ -919,7 +919,7 @@ class SubstitutionXRefRole:
             sphinx_inliner.document = inliner.document
             sphinx_inliner.reporter = inliner.reporter
         nodes, messages = self._role(
-            name,
+            name=name,
             rawtext=rawtext,
             text=text,
             lineno=lineno,
