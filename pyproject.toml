@@ -54,6 +54,7 @@ dev = [
     "doc8-custom-ignores==2026.7.29.1",
     "doc8-inline-markup==2026.11.18.3; python_version>='3.12'",
     "doccmd==2026.9.16.1",
+    "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1",
@@ -443,3 +444,20 @@ whitelines = 1
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
+
+[tool.importlinter]
+root_package = "sphinx_substitution_extensions"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "shared-without-framework"
+name = "Shared substitution values stay independent of Sphinx and its parser integrations"
+type = "forbidden"
+source_modules = [
+    "sphinx_substitution_extensions.shared",
+]
+forbidden_modules = [
+    "sphinx",
+    "docutils",
+    "myst_parser",
+]
