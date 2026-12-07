@@ -2679,6 +2679,8 @@ from sphinx_substitution_extensions import SubstitutionXRefRole
 
 def setup(app):
     role = SubstitutionXRefRole(
+        fix_parens=True,
+        lowercase=True,
         nodeclass=addnodes.download_reference,
     )
     app.add_role("substitution-my-substitution-download", role)
@@ -2686,7 +2688,9 @@ def setup(app):
 "example.py" = '''
 Sample'''
 "index.rst" = '''
-:substitution-my-substitution-download:`Download <example.py>`
+:substitution-my-substitution-download:`Download <EXAMPLE.PY()>`
+
+:substitution-my-substitution-download:`!Disabled`
 '''
 
 [cases.expected]
@@ -2700,11 +2704,14 @@ from sphinx import addnodes
 from sphinx.roles import XRefRole
 
 def setup(app):
-    role = XRefRole(nodeclass=addnodes.download_reference)
+    role = XRefRole(fix_parens=True, nodeclass=addnodes.download_reference)
     app.add_role("my-substitution-download", role)
+    app.add_role("substitution-my-substitution-download", role)
 '''
 "example.py" = '''
 Sample'''
 "index.rst" = '''
 :my-substitution-download:`Download <example.py>`
+
+:substitution-my-substitution-download:`!Disabled`
 '''
