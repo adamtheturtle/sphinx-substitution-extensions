@@ -481,13 +481,13 @@ SubstitutionCodeBlock.option_spec = {
 
 @dataclass(frozen=True)
 class _RoleResult:
-    """Nodes and messages produced by a Docutils role."""
+    """Nodes and messages produced by a markup role."""
 
     nodes: list[Node]
     messages: list[system_message]
 
     def __iter__(self) -> Iterator[list[Node] | list[system_message]]:
-        """Provide nodes and messages in Docutils unpacking order."""
+        """Provide nodes and messages in the order the parser unpacks."""
         yield self.nodes
         yield self.messages
 
