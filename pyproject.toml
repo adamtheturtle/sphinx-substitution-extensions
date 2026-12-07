@@ -60,7 +60,7 @@ dev = [
     "mypy-strict-kwargs==2026.10.19",
     "no-defaults==2026.9.1",
     "no-tuple-returns==2026.12.7",
-    "prek==0.5.12",
+    "prek==0.6.0",
     "pydocstringformatter==1.0.0",
     "pylint[spelling]==4.1.5",
     "pyproject-fmt==2.31.3",
