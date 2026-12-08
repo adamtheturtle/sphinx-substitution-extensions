@@ -885,7 +885,7 @@ class SubstitutionImage(Image):
 
 
 @beartype
-@dataclass(frozen=False, eq=False, repr=False)
+@dataclass(frozen=True, eq=False, repr=False)
 class SubstitutionXRefRole:
     """Apply substitutions to the title and target of a download role."""
 
@@ -894,6 +894,9 @@ class SubstitutionXRefRole:
     nodeclass: InitVar[type[Element] | None] = None
     innernodeclass: InitVar[type[TextElement] | None] = None
     warn_dangling: InitVar[bool] = False
+    options: dict[str, object] = field(init=False, default_factory=dict)
+    """Role options extended by Docutils during registration."""
+
     _role: XRefRole = field(init=False)
 
     def __post_init__(
@@ -905,12 +908,16 @@ class SubstitutionXRefRole:
         warn_dangling: bool,
     ) -> None:
         """Configure the underlying Sphinx reference role."""
-        self._role = XRefRole(
-            fix_parens=fix_parens,
-            lowercase=lowercase,
-            nodeclass=nodeclass,
-            innernodeclass=innernodeclass,
-            warn_dangling=warn_dangling,
+        object.__setattr__(
+            self,
+            "_role",
+            XRefRole(
+                fix_parens=fix_parens,
+                lowercase=lowercase,
+                nodeclass=nodeclass,
+                innernodeclass=innernodeclass,
+                warn_dangling=warn_dangling,
+            ),
         )
 
     # Vulture reports this method as unused when self is positional-only.
