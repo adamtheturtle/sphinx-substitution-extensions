@@ -1,0 +1,22 @@
+[project]
+name = "fixit-tooling"
+version = "0.0.0"
+requires-python = ">=3.9"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+# Fixit requires Click <8.2, so resolve it separately from this repo’s dependencies.
+# Revisit once https://github.com/Instagram/Fixit/pull/574 is released.
+dependencies = [
+  "fixit==2.2.1",
+]
+
+[tool.uv]
+package = false
