@@ -1,7 +1,7 @@
 """Custom Sphinx extensions."""
 
 from collections.abc import Callable, Collection, Iterator, Mapping
-from dataclasses import InitVar, dataclass, field
+from dataclasses import dataclass, field
 from importlib.metadata import version
 from pathlib import Path
 from typing import (
@@ -889,36 +889,13 @@ class SubstitutionImage(Image):
 class SubstitutionXRefRole:
     """Apply substitutions to the title and target of a download role."""
 
-    fix_parens: InitVar[bool] = False
-    lowercase: InitVar[bool] = False
-    nodeclass: InitVar[type[Element] | None] = None
-    innernodeclass: InitVar[type[TextElement] | None] = None
-    warn_dangling: InitVar[bool] = False
+    fix_parens: bool = False
+    lowercase: bool = False
+    nodeclass: type[Element] | None = None
+    innernodeclass: type[TextElement] | None = None
+    warn_dangling: bool = False
     options: dict[str, object] = field(init=False, default_factory=dict)
     """Role options extended by Docutils during registration."""
-
-    _role: XRefRole = field(init=False)
-
-    def __post_init__(
-        self,
-        fix_parens: bool,
-        lowercase: bool,
-        nodeclass: type[Element] | None,
-        innernodeclass: type[TextElement] | None,
-        warn_dangling: bool,
-    ) -> None:
-        """Configure the underlying Sphinx reference role."""
-        object.__setattr__(
-            self,
-            "_role",
-            XRefRole(
-                fix_parens=fix_parens,
-                lowercase=lowercase,
-                nodeclass=nodeclass,
-                innernodeclass=innernodeclass,
-                warn_dangling=warn_dangling,
-            ),
-        )
 
     # Vulture reports this method as unused when self is positional-only.
     # https://github.com/jendrikseipp/vulture/pull/444
@@ -942,7 +919,14 @@ class SubstitutionXRefRole:
             sphinx_inliner = Inliner()
             sphinx_inliner.document = inliner.document
             sphinx_inliner.reporter = inliner.reporter
-        nodes, messages = self._role(
+        role = XRefRole(
+            fix_parens=self.fix_parens,
+            lowercase=self.lowercase,
+            nodeclass=self.nodeclass,
+            innernodeclass=self.innernodeclass,
+            warn_dangling=self.warn_dangling,
+        )
+        nodes, messages = role(
             name=name,
             rawtext=rawtext,
             text=text,
@@ -952,18 +936,19 @@ class SubstitutionXRefRole:
             content=[] if content is None else content,
         )
         for node in nodes:
-            if isinstance(node, self._role.nodeclass) and "reftarget" in node:
-                self._substitute(node=node, inliner=inliner)
+            if isinstance(node, role.nodeclass) and "reftarget" in node:
+                self._substitute(role=role, node=node, inliner=inliner)
         return _RoleResult(nodes=nodes, messages=messages)
 
+    @staticmethod
     def _substitute(
-        self,
         *,
+        role: XRefRole,
         node: Element,
         inliner: Inliner | MockInliner,
     ) -> None:
         """Replace the label and target using document substitutions."""
-        env = self._role.env
+        env = role.env
         myst_config = _get_myst_config(context=inliner)
         substitution_defs = _get_substitution_defs(
             env=env,
@@ -976,12 +961,12 @@ class SubstitutionXRefRole:
             config=env.config,
             myst_config=myst_config,
         )
-        title = self._role.title
-        target = self._role.target
-        if self._role.lowercase:
+        title = role.title
+        target = role.target
+        if role.lowercase:
             target = target.lower()
-        if self._role.fix_parens:
-            title, target = self._role.update_title_and_target(
+        if role.fix_parens:
+            title, target = role.update_title_and_target(
                 title=title, target=target
             )
         title = _apply_substitutions(
@@ -994,10 +979,10 @@ class SubstitutionXRefRole:
             substitution_defs=substitution_defs,
             delimiter_pairs=delimiter_pairs,
         )
-        title, target = self._role.process_link(
+        title, target = role.process_link(
             env=env,
             refnode=node,
-            has_explicit_title=self._role.has_explicit_title,
+            has_explicit_title=role.has_explicit_title,
             title=title,
             target=target,
         )
@@ -1006,7 +991,7 @@ class SubstitutionXRefRole:
         assert isinstance(label, Element)
         label["classes"] = [
             class_name.removeprefix("substitution-")
-            for class_name in self._role.classes
+            for class_name in role.classes
         ]
         label.children = []
         label += Text(data=title)
