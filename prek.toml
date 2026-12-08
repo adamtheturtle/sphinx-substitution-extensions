@@ -592,7 +592,7 @@ hooks = [
     entry = "uv run --group=dev no-tuple-returns",
     language = "python",
     additional_dependencies = ["uv==0.11.7"],
-    files = { glob = "src/**" },
+    files = { glob = ["src/**", "sample/**", "tests/**"] },
     types_or = ["python", "pyi"],
     stages = ["pre-commit"],
     require_serial = true,
