@@ -894,7 +894,9 @@ class SubstitutionXRefRole:
     nodeclass: type[Element] | None = None
     innernodeclass: type[TextElement] | None = None
     warn_dangling: bool = False
-    options: dict[str, object] = field(init=False, default_factory=dict)
+    options: dict[str, object] = field(
+        init=False, default_factory=dict[str, object]
+    )
     """Role options extended by Docutils during registration."""
 
     # Vulture reports this method as unused when self is positional-only.
