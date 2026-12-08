@@ -885,7 +885,7 @@ class SubstitutionImage(Image):
 
 
 @beartype
-@dataclass(eq=False, repr=False)
+@dataclass(frozen=False, eq=False, repr=False)
 class SubstitutionXRefRole:
     """Apply substitutions to the title and target of a download role."""
 

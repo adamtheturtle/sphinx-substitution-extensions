@@ -479,3 +479,10 @@ forbidden_modules = [
     "docutils",
     "myst_parser",
 ]
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
+]
