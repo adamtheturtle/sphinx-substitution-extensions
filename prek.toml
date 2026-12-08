@@ -636,12 +636,12 @@ hooks = [
   {
     id = "fixit",
     name = "Check Python code with Fixit",
-    entry = "fixit lint src",
+    entry = "uv run --project .github/fixit --locked --isolated fixit lint src",
     language = "python",
     pass_filenames = false,
-    additional_dependencies = ["fixit==2.2.1"],
+    additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"],
-    files = { glob = ["src/**", "pyproject.toml", "prek.toml"] },
+    files = { glob = ["src/**", "pyproject.toml", "prek.toml", ".github/fixit/**"] },
     groups = ["lint-pre-commit"],
   },
 ]
