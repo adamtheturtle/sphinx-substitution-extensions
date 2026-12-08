@@ -620,12 +620,12 @@ hooks = [
   {
     id = "pydoclint",
     name = "Check Python docstrings",
-    entry = "uv run --group=dev pydoclint src",
+    entry = "uv run --group=dev pydoclint src sample tests",
     language = "python",
     pass_filenames = false,
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"],
-    files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml", "pyproject.toml"] },
+    files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml", "pyproject.toml", "sample/**", "tests/**"] },
     groups = ["lint-pre-commit"],
   },
 ]
@@ -636,12 +636,12 @@ hooks = [
   {
     id = "fixit",
     name = "Check Python code with Fixit",
-    entry = "uv run --project .github/fixit --locked --isolated fixit lint src",
+    entry = "uv run --project .github/fixit --locked --isolated fixit lint src sample tests",
     language = "python",
     pass_filenames = false,
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"],
-    files = { glob = ["src/**", "pyproject.toml", "prek.toml", ".github/fixit/**"] },
+    files = { glob = ["src/**", "pyproject.toml", "prek.toml", ".github/fixit/**", "sample/**", "tests/**"] },
     groups = ["lint-pre-commit"],
   },
 ]
