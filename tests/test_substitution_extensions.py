@@ -124,7 +124,7 @@ def test_include_fragment_is_not_reported_as_unreferenced(
     assert app.statuscode == 0
 
 
-def test_include_without_sphinx_environment(tmp_path: Path) -> None:
+def test_include_without_sphinx_environment(*, tmp_path: Path) -> None:
     """Support documents which have no Sphinx environment."""
     source_file = tmp_path / "index.rst"
     _ = source_file.write_text(data=".. include:: included.rst\n")
@@ -206,6 +206,7 @@ def test_include_read_event_with_content_substitutions(
         _relative_path: Path,
         _parent_docname: str,
         content: list[str],
+        /,
     ) -> None:
         """Record and transform the included source."""
         observed_content.append(content[0])
