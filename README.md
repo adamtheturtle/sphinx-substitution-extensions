@@ -38,7 +38,7 @@ $ pip install Sphinx-Substitution-Extensions
 
 ## rST setup
 
-1.  Add the following to `conf.py` to enable the extension:
+1. Add the following to `conf.py` to enable the extension:
 
 ```python
 """Configuration for Sphinx."""
@@ -48,7 +48,7 @@ extensions = ["sphinxcontrib.spelling"]  # Example existing extensions
 extensions += ["sphinx_substitution_extensions"]
 ```
 
-2.  Set the following variable in `conf.py` to define substitutions:
+2. Set the following variable in `conf.py` to define substitutions:
 
 ```python
 """Configuration for Sphinx."""
@@ -168,7 +168,7 @@ Replace substitutions in the image path:
 
 ## MyST Markdown setup
 
-1.  Add `sphinx_substitution_extensions` to `extensions` in `conf.py` to enable the extension:
+1. Add `sphinx_substitution_extensions` to `extensions` in `conf.py` to enable the extension:
 
 ```python
 """Configuration for Sphinx."""
@@ -178,7 +178,7 @@ extensions = ["myst_parser"]  # Example existing extensions
 extensions += ["sphinx_substitution_extensions"]
 ```
 
-2.  Set the following variables in `conf.py` to define substitutions:
+2. Set the following variables in `conf.py` to define substitutions:
 
 ```python
 """Configuration for Sphinx."""
