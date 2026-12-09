@@ -812,7 +812,7 @@ class SubstitutionInclude(Include):
 
         # ``Include.run`` only queues these lines.  Nested includes are parsed
         # after it returns, when this patch has already been removed.
-        with patch.object(
+        with patch.object(  # noqa: PATCH001
             target=self.state_machine,
             attribute="insert_input",
             new=insert_substituted_input,

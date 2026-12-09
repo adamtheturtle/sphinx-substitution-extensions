@@ -125,7 +125,6 @@ hooks = [
     language_version = "python3.14",
     additional_dependencies = ["patch-linter==1.0.0"],
     types = ["python"],
-    files = { glob = ["tests/**/*.py", "conftest.py"] },
     stages = ["pre-commit"]
   },
   {
