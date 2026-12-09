@@ -2715,3 +2715,42 @@ Sample'''
 
 :substitution-my-substitution-download:`!Disabled`
 '''
+
+[[cases]]
+id = "substitution_standard_include_literal_content"
+description = "Replace placeholders in Docutils' standard include files."
+
+output = "index.html"
+
+[cases.actual]
+exception_on_warning = true
+
+[cases.actual.confoverrides]
+"extensions" = ["sphinx_substitution_extensions"]
+
+[cases.actual.files]
+"conf.py" = ""
+"index.rst" = '''
+.. |copy| replace:: replaced-copy
+
+.. include:: <isonum.txt>
+   :literal:
+   :start-after: COMMERCIAL AT
+   :end-before: unicode:: U+000A9
+   :content-substitutions:
+'''
+
+[cases.expected]
+exception_on_warning = true
+
+[cases.expected.confoverrides]
+
+[cases.expected.files]
+"conf.py" = ""
+"index.rst" = '''
+.. |copy| replace:: replaced-copy
+
+.. include:: expected.txt
+   :literal:
+'''
+"expected.txt" = "\n.. replaced-copy   "
