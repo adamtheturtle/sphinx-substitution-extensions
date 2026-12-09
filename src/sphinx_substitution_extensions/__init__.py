@@ -13,7 +13,6 @@ from typing import (
     TypeGuard,
     runtime_checkable,
 )
-from unittest.mock import patch
 
 from beartype import beartype
 from beartype.door import TypeHint
@@ -681,10 +680,16 @@ class SubstitutionInclude(Include):
     ) -> list[Node]:
         """Apply substitutions after existing include-read listeners."""
         include_read_emitted = False
-        _relative_path, absolute_path = env.relfn2path(
-            filename=self.arguments[0],
-        )
-        current_include_path = Path(absolute_path).resolve()
+        include_argument = self.arguments[0]
+        if include_argument.startswith("<") and include_argument.endswith(">"):
+            current_include_path = (
+                self.standard_include_path / include_argument[1:-1]
+            ).resolve()
+        else:
+            _relative_path, absolute_path = env.relfn2path(
+                filename=include_argument,
+            )
+            current_include_path = Path(absolute_path).resolve()
 
         def substitute_include_content(
             _app: Sphinx,
@@ -782,53 +787,11 @@ class SubstitutionInclude(Include):
         if not should_apply_content_substitutions:
             return list(super().run())
 
-        if "include-read" in env.events.listeners:
-            return self._run_with_include_read(
-                env=env,
-                substitution_defs=substitution_defs,
-                delimiter_pairs=delimiter_pairs,
-            )
-
-        original_insert_input = self.state_machine.insert_input
-
-        def insert_substituted_input(
-            input_lines: list[str],
-            source: str,
-            /,
-        ) -> None:
-            """Insert included lines after applying substitutions."""
-            substituted_lines = [
-                _apply_substitutions(
-                    text=line,
-                    substitution_defs=substitution_defs,
-                    delimiter_pairs=delimiter_pairs,
-                )
-                for line in input_lines
-            ]
-            original_insert_input(
-                input_lines=substituted_lines,
-                source=source,
-            )
-
-        # ``Include.run`` only queues these lines.  Nested includes are parsed
-        # after it returns, when this patch has already been removed.
-        with patch.object(  # noqa: PATCH001
-            target=self.state_machine,
-            attribute="insert_input",
-            new=insert_substituted_input,
-        ):
-            nodes_list = list(super().run())
-
-        for node in nodes_list:
-            assert isinstance(node, Element)
-            _process_node(
-                node=node,
-                source_path=None,
-                substitution_defs=substitution_defs,
-                delimiter_pairs=delimiter_pairs,
-            )
-
-        return nodes_list
+        return self._run_with_include_read(
+            env=env,
+            substitution_defs=substitution_defs,
+            delimiter_pairs=delimiter_pairs,
+        )
 
 
 @beartype
