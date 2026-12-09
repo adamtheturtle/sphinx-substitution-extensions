@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "sphinx-substitution-extensions"
 description = "Extensions for Sphinx which allow for substitutions."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "documentation",
     "rst",
