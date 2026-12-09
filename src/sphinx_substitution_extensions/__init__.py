@@ -682,7 +682,6 @@ class SubstitutionInclude(Include):
         include_read_emitted = False
         include_argument = self.arguments[0]
         if include_argument.startswith("<") and include_argument.endswith(">"):
-            # Sphinx passes Docutils' built-in includes through unchanged.
             current_include_path = (
                 self.standard_include_path / include_argument[1:-1]
             ).resolve()
