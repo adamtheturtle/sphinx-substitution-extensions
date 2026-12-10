@@ -25,7 +25,7 @@ jobs:
       - name: Run fixers
         uses: j178/prek-action@v3.1.2
         with:
-          prek-version: 0.4.11
+          prek-version: 0.6.0
           extra-args: >-
             --all-files --group lint-pre-commit --no-fail-fast --verbose
         env:
