@@ -317,7 +317,7 @@ ignore = [
 
 [tool.vulture]
 # Duplicate some of .gitignore
-exclude = [ ".venv" ]
+exclude = [ "*/doccmd_*.py", "*/doccmd_*/*", ".venv" ]
 # Ideally we would limit the paths to the source code where we want to ignore names,
 # but Vulture does not enable this.
 ignore_names = [
