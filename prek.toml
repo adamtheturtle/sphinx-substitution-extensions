@@ -295,7 +295,8 @@ hooks = [
   {
     id = "vulture",
     name = "vulture",
-    entry = "uv run --group=dev -m vulture .",
+    # The documentation hook checks doccmd temporary Python files separately.
+    entry = "uv run --group=dev -m vulture --exclude .venv,*/doccmd_*.py,*/doccmd_*/* .",
     language = "python",
     types_or = ["python"],
     pass_filenames = false,
