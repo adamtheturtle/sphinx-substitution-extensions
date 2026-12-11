@@ -18,7 +18,7 @@ license = "MIT"
 authors = [
     { name = "Adam Dangoor", email = "adamdangoor@gmail.com" },
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Web Environment",
@@ -26,8 +26,6 @@ classifiers = [
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
@@ -40,7 +38,6 @@ dependencies = [
     "docutils>=0.19",
     "myst-parser>=4.0.0",
     "sphinx>=8.1.0",
-    "typing-extensions>=4.6.0",
 ]
 urls.Source = "https://github.com/adamtheturtle/sphinx-substitution-extensions"
 
@@ -52,7 +49,7 @@ dev = [
     "deptry==0.25.1",
     "doc8==2.0.0",
     "doc8-custom-ignores==2026.7.29.1",
-    "doc8-inline-markup==2026.11.18.3; python_version>='3.12'",
+    "doc8-inline-markup==2026.11.18.3",
     "doccmd==2026.9.16.1",
     "import-linter==2.17",
     "interrogate==1.7.0",
