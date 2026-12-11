@@ -5,12 +5,11 @@ from dataclasses import dataclass, field
 from importlib.metadata import version
 from pathlib import Path
 from typing import (
-    TYPE_CHECKING,
     ClassVar,
     Literal,
     Protocol,
-    TypeAlias,
     TypeGuard,
+    override,
     runtime_checkable,
 )
 
@@ -44,7 +43,6 @@ from sphinx.environment import BuildEnvironment
 from sphinx.errors import SphinxError
 from sphinx.roles import XRefRole
 from sphinx.util.typing import ExtensionMetadata
-from typing_extensions import TypeAliasType, override
 
 from sphinx_substitution_extensions.shared import (
     CONTENT_SUBSTITUTION_OPTION_NAME,
@@ -55,29 +53,14 @@ from sphinx_substitution_extensions.shared import (
     SUBSTITUTION_OPTION_NAME,
 )
 
-# Keep the legacy static alias to preserve complete type information.
-if TYPE_CHECKING:
-    SubstitutionValue: TypeAlias = (
-        str
-        | int
-        | float
-        | list["SubstitutionValue"]
-        | dict[str, "SubstitutionValue"]
-    )
-else:
-    SubstitutionValue = TypeAliasType(
-        "SubstitutionValue",
-        str
-        | int
-        | float
-        | list["SubstitutionValue"]
-        | dict[str, "SubstitutionValue"],
-    )
-Substitutions: TypeAlias = dict[str, SubstitutionValue]
+type SubstitutionValue = (
+    str | int | float | list[SubstitutionValue] | dict[str, SubstitutionValue]
+)
+type Substitutions = dict[str, SubstitutionValue]
 
 # Avoid Any-valued converter results until our minimum Sphinx includes
 # https://github.com/sphinx-doc/sphinx/pull/14672.
-OptionSpec: TypeAlias = dict[str, Callable[[str], object]]
+type OptionSpec = dict[str, Callable[[str], object]]
 
 
 def _is_list_or_tuple(
@@ -473,7 +456,7 @@ class SubstitutionCodeBlock(CodeBlock):
 # Preserve the inherited attribute type while giving this directive its own
 # option dictionary.
 SubstitutionCodeBlock.option_spec = {
-    **OptionSpec(CodeBlock.option_spec),
+    **CodeBlock.option_spec,
     SUBSTITUTION_OPTION_NAME: directives.flag,
     NO_SUBSTITUTION_OPTION_NAME: directives.flag,
 }
@@ -648,7 +631,7 @@ class SubstitutionLiteralInclude(LiteralInclude):
 # Preserve the inherited attribute type while giving this directive its own
 # option dictionary.
 SubstitutionLiteralInclude.option_spec = {
-    **OptionSpec(LiteralInclude.option_spec),
+    **LiteralInclude.option_spec,
     CONTENT_SUBSTITUTION_OPTION_NAME: directives.flag,
     PATH_SUBSTITUTION_OPTION_NAME: directives.flag,
     NO_CONTENT_SUBSTITUTION_OPTION_NAME: directives.flag,

@@ -6,11 +6,11 @@ import tomllib
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+from typing import TypeIs
 
 import pytest
 from beartype.door import TypeHint
 from sphinx.testing.util import SphinxTestApp
-from typing_extensions import TypeIs
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
