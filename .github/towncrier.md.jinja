@@ -1,0 +1,25 @@
+{% if render_title %}
+# {{ versiondata.version }} ({{ versiondata.date }})
+{% endif %}
+{% for category, entries in sections[""].items() %}
+
+## {{ definitions[category].name }}
+
+{% for text, issues in entries.items() %}
+{% set links = issues | join(", ") %}
+{% if not text %}
+- {{ links }}
+{% elif not links %}
+- {{ text }}
+{% elif "\n  - " in text or "\n  * " in text %}
+- {{ text }}
+
+  ({{ links }})
+{% else %}
+- {{ text }} ({{ links }})
+{% endif %}
+{% endfor %}
+{% else %}
+
+Maintenance release.
+{% endfor %}
