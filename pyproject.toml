@@ -38,6 +38,7 @@ dependencies = [
     "docutils>=0.19",
     "myst-parser>=4.0.0",
     "sphinx>=8.1.0",
+    "trycast>=2.0.0",
 ]
 urls.Source = "https://github.com/adamtheturtle/sphinx-substitution-extensions"
 
@@ -81,6 +82,7 @@ dev = [
     "sphinx-toolbox==4.4.0",
     "strict-kwargs==2026.12.7.post4",
     "towncrier==26.9.0",
+    "trycast==2.0.0",
     "ty==1.4.0",
     "types-docutils==0.23.0.20261122",
     "vale==3.29.0.0",
@@ -134,8 +136,6 @@ lint.ignore = [
     # Ignore 'too-many-*' errors as they seem to get in the way more than
     # helping.
     "PLR0913",
-    # Allow 'assert' as we use it for tests.
-    "S101",
 ]
 lint.explicit-preview-rules = true
 lint.per-file-ignores."doccmd_*.py" = [
@@ -143,6 +143,7 @@ lint.per-file-ignores."doccmd_*.py" = [
     # formatting but docstrings in docs may not match this style.
     "D200",
 ]
+lint.per-file-ignores."tests/*.py" = [ "S101" ]
 # Do not automatically remove commented out code.
 # We comment out code during development, and with VSCode auto-save, this code
 # is sometimes annoyingly removed.
