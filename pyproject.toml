@@ -81,7 +81,7 @@ dev = [
     "sphinx>=9,<10",
     "sphinx-lint==1.1.0",
     "sphinx-toolbox==4.4.0",
-    "strict-kwargs==2026.12.7.post4",
+    "strict-kwargs==2026.12.12",
     "towncrier==26.9.0",
     "trycast==2.0.0",
     "ty==1.4.0",
