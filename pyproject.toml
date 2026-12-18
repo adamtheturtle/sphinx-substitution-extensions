@@ -51,7 +51,7 @@ dev = [
     "doc8==2.0.0",
     "doc8-custom-ignores==2026.12.12",
     "doc8-inline-markup==2026.11.18.3",
-    "doccmd==2026.12.10",
+    "doccmd==2026.12.14",
     "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.5.0",
