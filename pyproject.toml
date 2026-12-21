@@ -86,7 +86,7 @@ dev = [
     "towncrier==26.9.0",
     "trycast==2.0.0",
     "ty==1.5.0",
-    "types-docutils==0.23.1.20261212",
+    "types-docutils==0.23.1.20261215",
     "vale==3.31.0.0",
     "vulture==2.16",
     "yamlfix==1.19.1",
