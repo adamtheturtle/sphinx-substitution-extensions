@@ -62,7 +62,7 @@ dev = [
     "patch-linter==1.0.0",
     "prek==0.6.1",
     "pydoclint==0.12.0",
-    "pydocstringformatter==1.0.0",
+    "pydocstringformatter==1.0.1",
     "pylint[spelling]==4.2.0",
     "pyproject-fmt==2.31.6",
     "pyrefly==1.5.3",
