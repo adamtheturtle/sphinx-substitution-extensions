@@ -60,7 +60,7 @@ dev = [
     "no-defaults==2026.12.12",
     "no-tuple-returns==2026.12.16",
     "patch-linter==1.0.0",
-    "prek==0.6.1",
+    "prek==0.6.2",
     "pydoclint==0.12.0",
     "pydocstringformatter==1.0.1",
     "pylint[spelling]==4.2.0",
